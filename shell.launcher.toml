@@ -1,0 +1,16 @@
+# Omarchy shell [launcher]: replaces that section of shell.toml. Rows in the
+# text color; the selected one with a 25% periwinkle fill, ice text and a
+# lavender border (the accent).
+[launcher]
+background                = "#152235"
+background-alpha          = 0.95
+text                      = "#d2dbec"
+border                    = "hyprland.active-border-foreground"
+border-alpha              = 1.0
+scrim                     = "#152235"
+scrim-alpha               = 0.5
+selected-background       = "#7785ab"
+selected-background-alpha = 0.25
+selected-text             = "#82c3d3"
+selected-border           = "#a295cb"
+selected-border-alpha     = 0.6

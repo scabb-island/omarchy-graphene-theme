@@ -1,0 +1,101 @@
+# eza — graphene palette: navy, glow and snow text. eza only reads
+# ~/.config/eza/theme.yml: link it to the active theme's copy (see README).
+# Plain files in the text color (foreground, snow4) and glow for what carries
+# meaning: directories lavender bold, executables teal bold, symlinks
+# periwinkle italic; write, root, git modified and large sizes in ice.
+# Ignored/temporary files in muted.
+# Contrast on navy0: snow4 11.5, ice 8.2, teal 9.4, lavender 5.9, periwinkle 4.4.
+#   teal #89d4cf  ice #82c3d3  lavender #a295cb  periwinkle #7785ab  muted #7785ab
+
+filekinds:
+  normal: {foreground: "#d2dbec"}
+  directory: {foreground: "#a295cb", is_bold: true}
+  symlink: {foreground: "#7785ab", is_italic: true}
+  executable: {foreground: "#89d4cf", is_bold: true}
+  pipe: {foreground: "#a295cb"}
+  block_device: {foreground: "#a295cb"}
+  char_device: {foreground: "#a295cb"}
+  socket: {foreground: "#a295cb"}
+  special: {foreground: "#a295cb"}
+  mount_point: {foreground: "#a295cb", is_bold: true, is_underline: true}
+
+perms:
+  user_read: {foreground: "#a295cb"}
+  user_write: {foreground: "#82c3d3"}
+  user_execute_file: {foreground: "#89d4cf"}
+  user_execute_other: {foreground: "#89d4cf"}
+  group_read: {foreground: "#a295cb"}
+  group_write: {foreground: "#82c3d3"}
+  group_execute: {foreground: "#89d4cf"}
+  other_read: {foreground: "#a295cb"}
+  other_write: {foreground: "#82c3d3", is_bold: true}
+  other_execute: {foreground: "#89d4cf"}
+  special_user_file: {foreground: "#82c3d3", is_bold: true}
+  special_other: {foreground: "#82c3d3", is_bold: true}
+  attribute: {foreground: "#7785ab"}
+
+size:
+  major: {foreground: "#a295cb"}
+  minor: {foreground: "#a295cb"}
+  number_byte: {foreground: "#a295cb"}
+  number_kilo: {foreground: "#a295cb"}
+  number_mega: {foreground: "#a295cb"}
+  number_giga: {foreground: "#82c3d3"}
+  number_huge: {foreground: "#82c3d3", is_bold: true}
+  unit_byte: {foreground: "#7785ab"}
+  unit_kilo: {foreground: "#7785ab"}
+  unit_mega: {foreground: "#7785ab"}
+  unit_giga: {foreground: "#7785ab"}
+  unit_huge: {foreground: "#7785ab"}
+
+users:
+  user_you: {foreground: "#a295cb"}
+  user_root: {foreground: "#82c3d3", is_bold: true}
+  user_other: {foreground: "#7785ab"}
+  group_yours: {foreground: "#a295cb"}
+  group_other: {foreground: "#7785ab"}
+  group_root: {foreground: "#82c3d3", is_bold: true}
+
+links:
+  normal: {foreground: "#a295cb"}
+  multi_link_file: {foreground: "#82c3d3"}
+
+git:
+  new: {foreground: "#89d4cf"}
+  modified: {foreground: "#82c3d3"}
+  deleted: {foreground: "#7785ab"}
+  renamed: {foreground: "#a295cb"}
+  typechange: {foreground: "#a295cb"}
+  ignored: {foreground: "#7785ab"}
+  conflicted: {foreground: "#82c3d3", is_bold: true}
+
+git_repo:
+  branch_main: {foreground: "#a295cb"}
+  branch_other: {foreground: "#82c3d3"}
+  git_clean: {foreground: "#7785ab"}
+  git_dirty: {foreground: "#82c3d3"}
+
+file_type:
+  image: {foreground: "#d2dbec"}
+  video: {foreground: "#d2dbec"}
+  music: {foreground: "#d2dbec"}
+  lossless: {foreground: "#d2dbec"}
+  crypto: {foreground: "#d2dbec"}
+  document: {foreground: "#d2dbec"}
+  compressed: {foreground: "#d2dbec"}
+  temp: {foreground: "#7785ab"}
+  compiled: {foreground: "#d2dbec"}
+  build: {foreground: "#d2dbec"}
+  source: {foreground: "#d2dbec"}
+
+punctuation: {foreground: "#7785ab"}
+date: {foreground: "#7785ab"}
+inode: {foreground: "#7785ab"}
+blocks: {foreground: "#7785ab"}
+header: {foreground: "#7785ab", is_underline: true}
+octal: {foreground: "#a295cb"}
+flags: {foreground: "#a295cb"}
+symlink_path: {foreground: "#7785ab", is_italic: true}
+control_char: {foreground: "#82c3d3"}
+broken_symlink: {foreground: "#7785ab", is_strikethrough: true}
+broken_path_overlay: {is_strikethrough: true}

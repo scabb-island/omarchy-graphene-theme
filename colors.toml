@@ -1,0 +1,39 @@
+# Graphene — palette taken from the graphene backgrounds (image and video),
+# measured in OKLCH: navy (surfaces), snow (text), glow (teal, ice, sky,
+# lavender, periwinkle) and spark (orchid, amber). Numbers are WCAG contrast
+# on navy0. FLAT format, no TOML sections.
+
+mode = "dark"
+
+background           = "#152235"  # navy0
+lighter_background   = "#222e42"  # navy1 - panels
+selection            = "#3f4562"  # mix(navy0, lavender, 30%) - nvim selection, borders, unfocused
+dark_background      = "#0e1b2d"  # navy0 darkened
+darker_background    = "#091425"
+foreground           = "#d2dbec"  # snow4 - text, 11.5
+bright_foreground    = "#edf2fc"  # snow6 - bright white, cursor
+light_foreground     = "#dde5f2"  # snow5 - ANSI white
+dark_foreground      = "#7785ab"  # periwinkle - comments, 4.4
+muted                = "#7785ab"  # periwinkle - placeholders, line numbers, bright black
+accent               = "#a295cb"  # lavender - 5.9
+selection_background = "#545679"  # mix(navy0, lavender, 45%)
+selection_foreground = "#edf2fc"  # snow6 - 6.3 on the selection
+red                  = "#d091d2"  # orchid - errors, deletions
+green                = "#89d4cf"  # teal - success, additions
+yellow               = "#e2b487"  # amber - warnings (the bokeh highlight)
+blue                 = "#7ba2cc"  # sky
+magenta              = "#a295cb"  # lavender
+cyan                 = "#82c3d3"  # ice
+orange               = "#e79d7b"  # coral, between orchid and amber
+brown                = "#7c6b5e"  # mix(amber, navy0, 50%)
+bright_red           = "#e1a6e2"
+bright_green         = "#a1e7e2"
+bright_yellow        = "#f1c99c"
+bright_blue          = "#96bbe3"
+bright_magenta       = "#baaee3"
+bright_cyan          = "#9dd9e8"
+
+hyprland_active_border   = "#82c3d3 #a295cb 45deg"  # ice -> lavender, like the network
+hyprland_inactive_border = "#222e42"
+active_tab_background    = "#2f3a51"
+active_border_color      = "#a295cb"  # no secondary accent: the accent (selected row in menu and launcher)

@@ -1,0 +1,164 @@
+# Graphene
+
+A dark theme for [Omarchy](https://omarchy.org): night-blue surfaces, light text
+and lavender accents, in the colors of a graphene network. The palette was
+measured in OKLCH on its own backgrounds (image and video), so the desktop and
+the wallpaper share the same tones.
+
+![Graphene](preview.png)
+
+## Before installing: Git LFS
+
+The backgrounds and intros are stored in **Git LFS**, which Omarchy doesn't
+ship. Without it, the clone gets small text files instead of the images and the
+theme ends up with no background, without any error. Install it once:
+
+```bash
+sudo pacman -S git-lfs
+git lfs install
+```
+
+## Install
+
+```bash
+omarchy theme install https://gitlab.com/scabb-island/graphene-theme.git
+```
+
+It installs as `graphene` and is applied right away. To pick it again later:
+`omarchy theme set graphene`.
+
+- **Update:** `omarchy theme update` (runs `git pull` on the themes installed from git).
+- **Uninstall:** `omarchy theme remove graphene`.
+
+### If there's no background
+
+This happens when it was installed without Git LFS. Install LFS as above, then:
+
+```bash
+git -C ~/.config/omarchy/themes/graphene lfs pull
+omarchy theme set graphene
+```
+
+## What's included
+
+| File | What it does |
+|---|---|
+| `colors.toml` | The palette. Omarchy generates the colors of the terminal, the bar, GTK, Neovim, btop and the rest from it. |
+| `shell.menu.toml`, `shell.launcher.toml` | The shell's menu and launcher: the selected row with a periwinkle fill, ice text and a lavender border. |
+| `backgrounds/` | 2 backgrounds at 2560×1440, each with its own **intro**: a video that plays when you log in or switch to this theme, and ends exactly on the image. |
+| `eza.yml` | Colors for `eza` (optional, see below). |
+| `cursor.theme`, `hyprcursor.theme` | The Nordzy cursor (optional, see below). |
+
+Omarchy draws the system icons with the colors in `colors.toml`, so they already
+match Graphene with nothing else to install.
+
+### Backgrounds
+
+| Background | |
+|---|---|
+| `1-graphene-network` | The graphene network. The default background. |
+| `2-graphene-bokeh` | The same network, out of focus, with highlights. |
+
+Switch between them with `omarchy theme bg next`. Turn the intros off with
+`omarchy theme bg intro disable`.
+
+## Palette
+
+WCAG contrast on the background (`#152235`): 4.5 for text, 3.0 for interface
+elements.
+
+| Role | Color | Name | Contrast |
+|---|---|---|---|
+| Background | `#152235` | navy0 | — |
+| Panels | `#222e42` | navy1 | — |
+| Selection | `#545679` | navy0 + 45% lavender | — |
+| Text | `#d2dbec` | snow4 | 11.5 |
+| Accent | `#a295cb` | lavender | 5.9 |
+| Comments, placeholders | `#7785ab` | periwinkle | 4.4 |
+| Errors, deletions (red) | `#d091d2` | orchid | 6.6 |
+| Success, additions (green) | `#89d4cf` | teal | 9.4 |
+| Warnings (yellow) | `#e2b487` | amber | 8.5 |
+| Blue | `#7ba2cc` | sky | 6.0 |
+| Cyan | `#82c3d3` | ice | 8.2 |
+
+Red and green differ both in hue (orchid and teal) and in lightness.
+
+## Terminal
+
+Omarchy ignores the terminal configs of a theme installed from git
+(`foot.ini`, `alacritty.toml`, `kitty.conf`, `ghostty.conf`) and generates them
+from `colors.toml` with its own templates, so Graphene ships none. Those
+templates use the background color as **ANSI black** (`color0`), so anything a
+program draws in black is invisible on the terminal background. This is the
+same for every Omarchy theme.
+
+## eza (optional)
+
+`eza` doesn't read theme files: it only reads `~/.config/eza/theme.yml`. To make
+it follow the active theme, link it once:
+
+```bash
+mkdir -p ~/.config/eza
+ln -sf ~/.local/state/omarchy/current/theme/eza.yml ~/.config/eza/theme.yml
+```
+
+With a theme that has no `eza.yml`, the link is broken and eza falls back to
+its default colors, without any error.
+
+## Cursor (optional)
+
+Graphene declares the [Nordzy](https://gitlab.com/gboehm/Nordzy-cursors) cursor
+(`Nordzy-cursors` for GTK and XWayland, `Nordzy-hyprcursors` for Hyprland), but
+Omarchy doesn't apply a theme's cursor. Without these steps you keep your
+current cursor.
+
+1. Install the cursor (AUR):
+
+   ```bash
+   yay -S nordzy-cursors nordzy-hyprcursors
+   ```
+
+2. Add a hook that applies it on every theme change, at
+   `~/.config/omarchy/hooks/theme-set.d/cursor`:
+
+   ```bash
+   # Applies the cursor the active theme declares (cursor.theme, hyprcursor.theme).
+   # A theme that declares none, or a cursor that isn't installed, changes nothing.
+   theme="$HOME/.local/state/omarchy/current/theme"
+   read_name() {
+     [[ -r $theme/$1 ]] && tr -d '[:space:]' <"$theme/$1" | grep -xE '[A-Za-z0-9._-]+'
+   }
+
+   xcursor=$(read_name cursor.theme) || exit 0
+   [[ -f /usr/share/icons/$xcursor/index.theme ]] || exit 0
+
+   cursor=$xcursor
+   hypr=$(read_name hyprcursor.theme) && [[ -f /usr/share/icons/$hypr/manifest.hl ]] && cursor=$hypr
+
+   hyprctl setcursor "$cursor" "${XCURSOR_SIZE:-24}" >/dev/null 2>&1
+   gsettings set org.gnome.desktop.interface cursor-theme "$xcursor" 2>/dev/null
+   exit 0
+   ```
+
+   Omarchy runs every file in `theme-set.d/` with `bash`. The hook switches the
+   cursor of Hyprland and of GTK apps immediately. After switching to a theme
+   without its own cursor, Nordzy stays until your next session.
+
+3. To have Nordzy from login onwards, XWayland apps included, add this at the
+   end of `~/.config/hypr/hyprland.lua`:
+
+   ```lua
+   hl.env("XCURSOR_THEME", "Nordzy-cursors")
+   hl.env("HYPRCURSOR_THEME", "Nordzy-hyprcursors")
+   ```
+
+   This step sets Nordzy for every theme. If you use other themes with their
+   own cursor, the hook alone is enough.
+
+## License
+
+- Backgrounds, intros and `preview.png`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Free to reuse with attribution.
+- Everything else: MIT.
+
+See [LICENSE](LICENSE) for details.
