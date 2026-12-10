@@ -5,6 +5,11 @@ and lavender accents, in the colors of a graphene network. The palette was
 measured in OKLCH on its own backgrounds (image and video), so the desktop and
 the wallpaper share the same tones.
 
+Requires **Omarchy 4.5 or newer** (backgrounds with intros, and the shell's menu
+and launcher styles).
+
+![Graphene on the desktop: a terminal with eza and git diff, Neovim, btop and fastfetch](preview.png)
+
 ![The intro of the default background, 1-graphene-network](.gitlab/intro.webp)
 
 ## Before installing: Git LFS
@@ -24,6 +29,9 @@ git lfs install
 omarchy theme install https://gitlab.com/scabb-island/omarchy-graphene-theme.git
 ```
 
+Or from the desktop: open the Omarchy menu with `Super + Space`, go to
+**Install › Style › Theme** and paste the URL above.
+
 It installs as `graphene` and is applied right away. To pick it again later:
 `omarchy theme set graphene`.
 
@@ -32,7 +40,9 @@ It installs as `graphene` and is applied right away. To pick it again later:
 
 ### If there's no background
 
-This happens when it was installed without Git LFS. Install LFS as above, then:
+This happens when it was installed without Git LFS: the theme switcher still
+shows its preview, but there's no background and no intro. Install LFS as
+above, then:
 
 ```bash
 git -C ~/.config/omarchy/themes/graphene lfs pull
@@ -40,8 +50,6 @@ omarchy theme set graphene
 ```
 
 ## What's included
-
-![Graphene on the desktop: a terminal with eza and git diff, Neovim, btop and fastfetch](preview.png)
 
 | File | What it does |
 |---|---|
@@ -51,26 +59,24 @@ omarchy theme set graphene
 | `eza.yml` | Colors for `eza` (optional, see below). |
 | `cursor.theme`, `hyprcursor.theme` | The Nordzy cursor (optional, see below). |
 
+![The Omarchy menu and the app launcher, with the selected row in periwinkle, ice and lavender](.gitlab/menu-launcher.webp)
+
 Omarchy draws the system icons with the colors in `colors.toml`, so they already
 match Graphene with nothing else to install.
 
 ### Backgrounds
 
-Each background with its intro. Press play to watch the intro at full quality.
+Both are based on the Fedora 29 default wallpaper (see [Credits](#credits)).
+Click a thumbnail for the full 2560×1440 image.
 
-#### `1-graphene-network`
+| `1-graphene-network` | `2-graphene-bokeh` |
+|---|---|
+| [![The 1-graphene-network background](.gitlab/backgrounds/1-graphene-network.webp)](backgrounds/1-graphene-network.png) | [![The 2-graphene-bokeh background](.gitlab/backgrounds/2-graphene-bokeh.webp)](backgrounds/2-graphene-bokeh.png) |
+| The graphene network. The default background. | The same network, out of focus, with highlights. |
 
-The graphene network. The default background.
-
-<img src="backgrounds/1-graphene-network.png" alt="The 1-graphene-network background" width="480">
+Each one has its intro. Press play to watch it at full quality.
 
 ![The intro of 1-graphene-network](backgrounds/intros/1-graphene-network.mp4)
-
-#### `2-graphene-bokeh`
-
-The same network, out of focus, with highlights.
-
-<img src="backgrounds/2-graphene-bokeh.png" alt="The 2-graphene-bokeh background" width="480">
 
 ![The intro of 2-graphene-bokeh](backgrounds/intros/2-graphene-bokeh.mp4)
 
@@ -170,10 +176,22 @@ current cursor.
    This step sets Nordzy for every theme. If you use other themes with their
    own cursor, the hook alone is enough.
 
+## Credits
+
+The backgrounds are based on the
+[Fedora 29 default wallpaper](https://fedoraproject.org/wiki/F29_Artwork) by
+Micah Denn (Fedora Design Team), licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and published in
+[fedoradesign/backgrounds](https://github.com/fedoradesign/backgrounds). They
+were modified: recomposed, recolored and turned into intro videos. Graphene is
+not affiliated with or endorsed by the Fedora Project.
+
 ## License
 
-- Backgrounds, intros, `preview.png` and `.gitlab/intro.webp`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-  Free to reuse with attribution.
+- Backgrounds, intros, `preview.png` and the images in `.gitlab/` derived from
+  them: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as
+  adaptations of the Fedora 29 wallpaper. Free to reuse and adapt, with credit
+  and under the same license.
 - Everything else: MIT.
 
 See [LICENSE](LICENSE) for details.
