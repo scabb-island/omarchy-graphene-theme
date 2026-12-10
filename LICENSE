@@ -3,9 +3,10 @@ Copyright (c) 2026 Manuel Andres Garcia Vazquez
 
 This repository is under two licenses:
 
-- The backgrounds, intros and screenshot (backgrounds/, backgrounds/intros/
-  and preview.png) are licensed under Creative Commons Attribution 4.0
-  International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+- The backgrounds, intros, screenshot and animated intro (backgrounds/,
+  backgrounds/intros/, preview.png and .gitlab/intro.webp) are licensed under
+  Creative Commons Attribution 4.0 International (CC BY 4.0):
+  https://creativecommons.org/licenses/by/4.0/
   You may copy, adapt and redistribute them, commercially too, as long as you
   credit the author and the license, link to this repository and indicate
   whether changes were made. Full legal text:
