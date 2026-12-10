@@ -3,3 +3,5 @@
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.webm filter=lfs diff=lfs merge=lfs -text
 *.webp filter=lfs diff=lfs merge=lfs -text
+# preview.png stays in plain Git: the theme switcher shows it even without LFS
+/preview.png !filter !diff !merge binary
