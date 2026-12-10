@@ -21,7 +21,7 @@ git lfs install
 ## Install
 
 ```bash
-omarchy theme install https://gitlab.com/scabb-island/graphene-theme.git
+omarchy theme install https://gitlab.com/scabb-island/omarchy-graphene-theme.git
 ```
 
 It installs as `graphene` and is applied right away. To pick it again later:
