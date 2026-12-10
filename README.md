@@ -5,7 +5,7 @@ and lavender accents, in the colors of a graphene network. The palette was
 measured in OKLCH on its own backgrounds (image and video), so the desktop and
 the wallpaper share the same tones.
 
-![Graphene](preview.png)
+![The intro of the default background, 1-graphene-network](.gitlab/intro.webp)
 
 ## Before installing: Git LFS
 
@@ -41,6 +41,8 @@ omarchy theme set graphene
 
 ## What's included
 
+![Graphene on the desktop: a terminal with eza and git diff, Neovim, btop and fastfetch](preview.png)
+
 | File | What it does |
 |---|---|
 | `colors.toml` | The palette. Omarchy generates the colors of the terminal, the bar, GTK, Neovim, btop and the rest from it. |
@@ -54,10 +56,23 @@ match Graphene with nothing else to install.
 
 ### Backgrounds
 
-| Background | |
-|---|---|
-| `1-graphene-network` | The graphene network. The default background. |
-| `2-graphene-bokeh` | The same network, out of focus, with highlights. |
+Each background with its intro. Press play to watch the intro at full quality.
+
+#### `1-graphene-network`
+
+The graphene network. The default background.
+
+<img src="backgrounds/1-graphene-network.png" alt="The 1-graphene-network background" width="480">
+
+![The intro of 1-graphene-network](backgrounds/intros/1-graphene-network.mp4)
+
+#### `2-graphene-bokeh`
+
+The same network, out of focus, with highlights.
+
+<img src="backgrounds/2-graphene-bokeh.png" alt="The 2-graphene-bokeh background" width="480">
+
+![The intro of 2-graphene-bokeh](backgrounds/intros/2-graphene-bokeh.mp4)
 
 Switch between them with `omarchy theme bg next`. Turn the intros off with
 `omarchy theme bg intro disable`.
@@ -157,7 +172,7 @@ current cursor.
 
 ## License
 
-- Backgrounds, intros and `preview.png`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Backgrounds, intros, `preview.png` and `.gitlab/intro.webp`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   Free to reuse with attribution.
 - Everything else: MIT.
 
