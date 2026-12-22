@@ -12,17 +12,6 @@ and launcher styles).
 
 ![The intro of the default background, 1-graphene-network](.gitlab/intro.webp)
 
-## Before installing: Git LFS
-
-The backgrounds and intros are stored in **Git LFS**, which Omarchy doesn't
-ship. Without it, the clone gets small text files instead of the images and the
-theme ends up with no background, without any error. Install it once:
-
-```bash
-sudo pacman -S git-lfs
-git lfs install
-```
-
 ## Install
 
 ```bash
@@ -40,12 +29,12 @@ It installs as `graphene` and is applied right away. To pick it again later:
 
 ### If there's no background
 
-This happens when it was installed without Git LFS: the theme switcher still
-shows its preview, but there's no background and no intro. Install LFS as
-above, then:
+Versions up to 1.0.1 kept the backgrounds in Git LFS, so installing them
+without it left the theme with no background and no intro. Update it and set it
+again:
 
 ```bash
-git -C ~/.config/omarchy/themes/graphene lfs pull
+omarchy theme update
 omarchy theme set graphene
 ```
 
