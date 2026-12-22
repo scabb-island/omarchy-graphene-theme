@@ -35,5 +35,3 @@ bright_cyan          = "#9dd9e8"
 
 hyprland_active_border   = "#82c3d3 #a295cb 45deg"  # ice -> lavender, like the network
 hyprland_inactive_border = "#222e42"
-active_tab_background    = "#2f3a51"
-active_border_color      = "#a295cb"  # no secondary accent: the accent (selected row in menu and launcher)

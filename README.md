@@ -48,6 +48,11 @@ omarchy theme set graphene
 | `eza.yml` | Colors for `eza` (optional, see below). |
 | `cursor.theme`, `hyprcursor.theme` | The Nordzy cursor (optional, see below). |
 
+Installing by name from [themes.omarchy.org](https://themes.omarchy.org)
+(`omarchy theme install graphene`) only brings `colors.toml`, the backgrounds
+and the preview. The menu and launcher style, `eza.yml` and the cursor files
+need the install from the URL above.
+
 ![The Omarchy menu and the app launcher, with the selected row in periwinkle, ice and lavender](.gitlab/menu-launcher.webp)
 
 Omarchy draws the system icons with the colors in `colors.toml`, so they already
@@ -183,4 +188,5 @@ not affiliated with or endorsed by the Fedora Project.
   and under the same license.
 - Everything else: MIT.
 
-See [LICENSE](LICENSE) for details.
+See [LICENSE](LICENSE) (MIT) and [LICENSE-images.md](LICENSE-images.md)
+(CC BY-SA 4.0, with the credit) for details.
