@@ -53,11 +53,16 @@ Click a thumbnail for the full 2560×1440 image.
 | [![The 1-graphene-network background](.gitlab/backgrounds/1-graphene-network.webp)](backgrounds/1-graphene-network.png) | [![The 2-graphene-bokeh background](.gitlab/backgrounds/2-graphene-bokeh.webp)](backgrounds/2-graphene-bokeh.png) |
 | The graphene network. The default background. | The same network, out of focus, with highlights. |
 
-Each one has its intro. Press play to watch it at full quality.
+Each one has its intro. Press play to watch it at full quality, or open its
+MP4 file (on GitHub the players don't show).
 
 ![The intro of 1-graphene-network](backgrounds/intros/1-graphene-network.mp4)
 
+[Intro of 1-graphene-network (MP4, 4.5 MB)](backgrounds/intros/1-graphene-network.mp4)
+
 ![The intro of 2-graphene-bokeh](backgrounds/intros/2-graphene-bokeh.mp4)
+
+[Intro of 2-graphene-bokeh (MP4, 4 MB)](backgrounds/intros/2-graphene-bokeh.mp4)
 
 Switch between them with `omarchy theme bg next`. Turn the intros off with
 `omarchy theme bg intro disable`.
