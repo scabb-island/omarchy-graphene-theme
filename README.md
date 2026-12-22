@@ -27,6 +27,11 @@ It installs as `graphene` and is applied right away. To pick it again later:
 - **Update:** `omarchy theme update` (runs `git pull` on the themes installed from git).
 - **Uninstall:** `omarchy theme remove graphene`.
 
+Installing by name from [themes.omarchy.org](https://themes.omarchy.org)
+(`omarchy theme install graphene`) only brings `colors.toml`, the backgrounds
+and the preview. The menu and launcher style, `eza.yml` and the cursor files
+need the install from the URL above.
+
 ### If there's no background
 
 Versions up to 1.0.1 kept the backgrounds in Git LFS, so installing them
@@ -38,27 +43,7 @@ omarchy theme update
 omarchy theme set graphene
 ```
 
-## What's included
-
-| File | What it does |
-|---|---|
-| `colors.toml` | The palette. Omarchy generates the colors of the terminal, the bar, GTK, Neovim, btop and the rest from it. |
-| `shell.menu.toml`, `shell.launcher.toml` | The shell's menu and launcher: the selected row with a periwinkle fill, ice text and a lavender border. |
-| `backgrounds/` | 2 backgrounds at 2560×1440, each with its own **intro**: a video that plays when you log in or switch to this theme, and ends exactly on the image. |
-| `eza.yml` | Colors for `eza` (optional, see below). |
-| `cursor.theme`, `hyprcursor.theme` | The Nordzy cursor (optional, see below). |
-
-Installing by name from [themes.omarchy.org](https://themes.omarchy.org)
-(`omarchy theme install graphene`) only brings `colors.toml`, the backgrounds
-and the preview. The menu and launcher style, `eza.yml` and the cursor files
-need the install from the URL above.
-
-![The Omarchy menu and the app launcher, with the selected row in periwinkle, ice and lavender](.gitlab/menu-launcher.webp)
-
-Omarchy draws the system icons with the colors in `colors.toml`, so they already
-match Graphene with nothing else to install.
-
-### Backgrounds
+## Backgrounds
 
 Both are based on the Fedora 29 default wallpaper (see [Credits](#credits)).
 Click a thumbnail for the full 2560×1440 image.
@@ -77,7 +62,20 @@ Each one has its intro. Press play to watch it at full quality.
 Switch between them with `omarchy theme bg next`. Turn the intros off with
 `omarchy theme bg intro disable`.
 
+## In the apps
+
+Omarchy generates every app's colors from `colors.toml`. Click an image to see
+it at full size.
+
+| Terminal: `eza` and `git diff` | Neovim |
+|---|---|
+| [![A terminal with eza -l and git diff](.gitlab/apps/terminal.webp)](.gitlab/apps/terminal.webp) | [![Neovim with Lua code, the status line and git signs](.gitlab/apps/neovim.webp)](.gitlab/apps/neovim.webp) |
+| **btop** | **fastfetch** |
+| [![btop with CPU, memory and disks](.gitlab/apps/btop.webp)](.gitlab/apps/btop.webp) | [![fastfetch with the Omarchy logo and the ANSI colors](.gitlab/apps/fastfetch.webp)](.gitlab/apps/fastfetch.webp) |
+
 ## Palette
+
+![The Graphene palette: surfaces, text, accents and the 16 ANSI colors, with their names and hex values](.gitlab/palette.webp)
 
 WCAG contrast on the background (`#152235`): 4.5 for text, 3.0 for interface
 elements.
@@ -97,6 +95,21 @@ elements.
 | Cyan | `#82c3d3` | ice | 8.2 |
 
 Red and green differ both in hue (orchid and teal) and in lightness.
+
+## What's included
+
+| File | What it does |
+|---|---|
+| `colors.toml` | The palette. Omarchy generates the colors of the terminal, the bar, GTK, Neovim, btop and the rest from it. |
+| `shell.menu.toml`, `shell.launcher.toml` | The shell's menu and launcher: the selected row with a periwinkle fill, ice text and a lavender border. |
+| `backgrounds/` | 2 backgrounds at 2560×1440, each with its own **intro**: a video that plays when you log in or switch to this theme, and ends exactly on the image. |
+| `eza.yml` | Colors for `eza` (optional, see below). |
+| `cursor.theme`, `hyprcursor.theme` | The Nordzy cursor (optional, see below). |
+
+![The Omarchy menu and the app launcher, with the selected row in periwinkle, ice and lavender](.gitlab/menu-launcher.webp)
+
+Omarchy draws the system icons with the colors in `colors.toml`, so they already
+match Graphene with nothing else to install.
 
 ## Terminal
 
